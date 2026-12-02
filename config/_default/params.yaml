@@ -6,8 +6,8 @@
 # Appearance
 
 appearance:
-  theme_day: minimal
-  theme_night:
+  theme_day: hnl
+  theme_night: hnl
   font: hnl
   font_size: XL
 

@@ -19,3 +19,53 @@ body {
   font-family: $sta-font-nav, system-ui, sans-serif;
   font-weight: 500;
 }
+
+// Colours: warm paper and ink (data/themes/hnl.toml sets backgrounds and links)
+
+$hnl-ink: #2a2620;
+$hnl-ink-soft: #5c554a;
+$hnl-rule: #e2d9c6;
+$hnl-dark-ink: #ece6d6;
+$hnl-dark-ink-soft: #c9c2ae;
+$hnl-dark-rule: #34302a;
+
+html,
+body {
+  color: $hnl-ink;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: $hnl-ink;
+}
+
+.navbar-light {
+  box-shadow: none;
+  border-bottom: 1px solid $hnl-rule;
+}
+
+body.dark,
+.dark p, .dark li, .dark .article-style,
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6,
+.dark .article-title a {
+  color: $hnl-dark-ink;
+}
+
+.dark .navbar-light,
+.dark .navbar {
+  border-bottom-color: $hnl-dark-rule;
+}
+
+.dark .home-section,
+.dark .universal-wrapper {
+  color: $hnl-dark-ink;
+}
+
+.dark .article-metadata,
+.dark .text-muted,
+.dark .stream-meta {
+  color: $hnl-dark-ink-soft !important;
+}
+
+::selection {
+  background: rgba(216, 180, 60, 0.35);
+}
