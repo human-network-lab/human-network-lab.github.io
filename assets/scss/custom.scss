@@ -69,3 +69,44 @@ body.dark,
 ::selection {
   background: rgba(216, 180, 60, 0.35);
 }
+
+// Layout: one narrow reading column, thin rules between sections,
+// headings aligned with the text (after sypian.ski)
+
+$hnl-measure: 760px;
+
+.home-section.wg-markdown .container,
+.home-section.wg-collection .container {
+  max-width: $hnl-measure;
+}
+
+.home-section {
+  padding: 3.5rem 0;
+}
+
+.home-section.wg-markdown + .home-section,
+.home-section.wg-collection + .home-section {
+  border-top: 1px solid $hnl-rule;
+}
+
+.dark .home-section.wg-markdown + .home-section,
+.dark .home-section.wg-collection + .home-section {
+  border-top-color: $hnl-dark-rule;
+}
+
+.home-section .section-heading {
+  text-align: left !important;
+}
+
+.home-section .section-heading h1 {
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.home-section .section-heading h1::after {
+  display: none;
+}
+
+html {
+  line-height: 1.7;
+}
