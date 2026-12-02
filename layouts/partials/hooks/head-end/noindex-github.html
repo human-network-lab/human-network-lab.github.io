@@ -1,0 +1,6 @@
+{{/* The public site is https://human-network-lab.umk.pl. The GitHub Pages copy
+     (human-network-lab.github.io) is a preview, so search engines are asked
+     not to index it. */}}
+{{ if in site.BaseURL "github.io" }}
+<meta name="robots" content="noindex, nofollow" />
+{{ end }}
