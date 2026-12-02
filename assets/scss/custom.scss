@@ -1,20 +1,21 @@
-// Typography for the Human Network Lab font pack (data/fonts/hnl.toml)
+// Typography: families come from the active font pack (data/fonts/*.toml),
+// here only fallbacks, weights and tracking.
 
 h1, h2, h3, h4, h5, h6,
 .section-heading h1,
 .article-title,
 .portfolio-title {
-  font-family: "Source Serif 4", Georgia, serif;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-family: $sta-font-heading, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.005em;
 }
 
 body {
-  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-family: $sta-font-body, system-ui, sans-serif;
 }
 
 .navbar,
 .navbar-nav .nav-link {
-  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-family: $sta-font-nav, system-ui, sans-serif;
   font-weight: 500;
 }
