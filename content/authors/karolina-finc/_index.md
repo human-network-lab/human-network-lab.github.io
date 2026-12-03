@@ -13,12 +13,14 @@ last_name: Finc
 superuser: true
 
 # Role/position
-role: PhD, Group Leader
+role: Group Leader · Assistant Professor
 
 # Organizations/Affiliations
 organizations:
   - name: Human Network Lab
-    url: ''
+    url: 'https://human-network-lab.umk.pl/'
+  - name: Institute of Advanced Studies, Nicolaus Copernicus University in Toruń
+    url: 'https://www.umk.pl/en/research-and-projects/institute-of-advanced-studies/'
 
 # Short bio (displayed in user profile at end of posts)
 bio: Cognitive scientist studying how brain network organisation and geometry shape our experience, and how the brain connects to the body.
