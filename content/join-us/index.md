@@ -34,7 +34,7 @@ sections:
         </div>
 
         <div style="margin-bottom: 2.25rem;">
-        <h2 style="margin-bottom: 0.6rem;">Outside academia</h2>
+        <h2 style="margin-bottom: 0.6rem;">Beyond academia</h2>
         <p style="line-height: 1.65; margin: 0;">We also work with people outside academia — artists, musicians, designers, entrepreneurs and others whose work meets our questions about the brain, the body and rhythm. If you see a way to work together, get in touch.</p>
         </div>
 
