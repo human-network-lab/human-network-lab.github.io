@@ -29,13 +29,14 @@
 {{ end }}
 
 <div class="media stream-item view-compact">
-  <div class="mr-3">
+  <div class="mr-3 hnl-thumb">
     {{ $resource := partial "blox-core/functions/get_featured_image.html" $item }}
     {{ with $resource }}
-      {{ $image := .Fill (printf "200x130 %s" ($item.Params.image.focal_point | default "Center")) }}
+      {{/* Square thumbnail, made at 2x for sharp display at 96 px; Smart crop keeps faces in frame */}}
+      {{ $image := .Fill (printf "192x192 %s" ($item.Params.image.focal_point | default "Smart")) }}
       {{ if ne $image.MediaType.SubType "gif" }}{{ $image = $image.Process "webp" }}{{ end }}
       <a href="{{$link}}" {{ $target | safeHTMLAttr }}>
-        <img src="{{ $image.RelPermalink }}" height="{{ $image.Height }}" width="{{ $image.Width }}"
+        <img src="{{ $image.RelPermalink }}" height="96" width="96"
             alt="{{ $item.Title }}" loading="lazy">
       </a>
     {{end}}
