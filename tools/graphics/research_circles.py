@@ -1,6 +1,6 @@
 """Research-topic circles in the banner style: deep brown ground, soft colour
 washes, blurred far threads, crisp near threads, nodes as points of light
-(none in Polyrhythms and Flow state).
+(three in Polyrhythms, none in Flow state).
 Each topic has its own thread colours and a motif:
 
   reorganization  modules: four clusters, dense inside, a few links between
@@ -35,7 +35,8 @@ TOPICS = {
         far=["#7a4434", "#8a5a40", "#6a4a3a"], near=["#e8925a", "#d8704a", "#e2c464", "#f2b08a"]),
     "polyrhythms": dict(
         wash=[(60, 110, 112), (90, 130, 120), (180, 130, 60)],
-        far=["#3f6a68", "#4f7a70", "#6a6a50"], near=["#7fb3ab", "#a8d0c2", "#d8b43c", "#e2c464"]),
+        far=["#3f6a68", "#4f7a70", "#6a6a50"], near=["#7fb3ab", "#a8d0c2", "#d8b43c", "#e2c464"],
+        node_scale=1.9),   # only three nodes here, so each one is a little larger
     "flow-state": dict(
         wash=[(220, 170, 80), (200, 140, 60), (240, 200, 120)],
         far=["#8a6a3a", "#9a7a44", "#7a5a34"], near=["#f0d98a", "#f3ecdc", "#e2c464", "#d8b43c"]),
@@ -103,11 +104,11 @@ def m_reorganization(rng):
     near = trace(ang, rng, 120, steps=110, region=lambda r: tuple(centers[r.integers(4)] + r.normal(0, 140, 2)))
     nodes, mod = [], []
     for m, c in enumerate(centers):
-        for _ in range(7):
-            nodes.append(c + rng.normal(0, 75, 2)); mod.append(m)
+        for _ in range(4):
+            nodes.append(c + rng.normal(0, 70, 2)); mod.append(m)
     P = np.array(nodes); mod = np.array(mod)
-    E = [(i, j) for i in range(len(P)) for j in range(i + 1, len(P)) if mod[i] == mod[j] and rng.random() < 0.45]
-    E += [(i, j) for i, j in [(0, 8), (9, 20), (15, 25), (3, 22), (10, 17)]]
+    E = [(i, j) for i in range(len(P)) for j in range(i + 1, len(P)) if mod[i] == mod[j] and rng.random() < 0.6]
+    E += [(i, j) for i, j in [(0, 5), (6, 13), (9, 14), (3, 10)]]   # a few links between modules
     return far, near, P, E
 
 
@@ -152,8 +153,13 @@ def m_polyrhythms(rng):
     for k in range(30):   # faint cross-rhythm weaving between rings
         r = 290 + 120 * np.sin(3 * th + rng.normal(0, 0.05)) * np.sin(2 * th + 0.6)
         far.append(np.c_[C + r * np.cos(th), C + r * np.sin(th)])
-    # no nodes here: the rings carry the motif on their own
-    return far, near, np.empty((0, 2)), []
+    # three nodes, one lit beat on each rhythm: the crest of each ring nearest the top
+    P = []
+    for R, a, m, ph in rings:
+        crests = [(np.pi / 2 - ph) / m + 2 * np.pi * q / m for q in range(m)]
+        t0 = min(crests, key=lambda t: abs(np.angle(np.exp(1j * (t - np.pi * 0.62)))))
+        P.append((C + (R + a) * np.cos(t0), C + (R + a) * np.sin(t0)))
+    return far, near, np.array(P), [(0, 1), (1, 2)]
 
 def m_flow(rng):
     noise = smooth_noise(9, 0.7)
@@ -221,7 +227,7 @@ def render(name, spec, seed):
     deg = np.zeros(len(P))
     for i, j in E:
         deg[i] += 1; deg[j] += 1
-    size = 6 + 5 * deg
+    size = (6 + 5 * deg) * spec.get("node_scale", 1.0)
     near_img = to_img(fig)
     img = Image.alpha_composite(img, near_img)
     if len(P):
