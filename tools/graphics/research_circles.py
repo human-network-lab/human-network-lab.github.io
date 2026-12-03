@@ -1,5 +1,6 @@
 """Research-topic circles in the banner style: deep brown ground, soft colour
-washes, blurred far threads, crisp near threads, a few glowing nodes.
+washes, blurred far threads, crisp near threads, nodes as points of light
+(none in Polyrhythms and Flow state).
 Each topic has its own thread colours and a motif:
 
   reorganization  modules: four clusters, dense inside, a few links between
@@ -151,15 +152,8 @@ def m_polyrhythms(rng):
     for k in range(30):   # faint cross-rhythm weaving between rings
         r = 290 + 120 * np.sin(3 * th + rng.normal(0, 0.05)) * np.sin(2 * th + 0.6)
         far.append(np.c_[C + r * np.cos(th), C + r * np.sin(th)])
-    P = []
-    for R, a, m, ph in rings:
-        for q in range(m):
-            t0 = (np.pi / 2 - ph) / m + 2 * np.pi * q / m
-            rr = R + a
-            P.append((C + rr * np.cos(t0), C + rr * np.sin(t0)))
-    P = np.array(P)
-    E = [(0, 2), (1, 4), (2, 5), (3, 7), (4, 8), (2, 6)]
-    return far, near, P, E
+    # no nodes here: the rings carry the motif on their own
+    return far, near, np.empty((0, 2)), []
 
 def m_flow(rng):
     noise = smooth_noise(9, 0.7)
@@ -168,10 +162,8 @@ def m_flow(rng):
         return 0.18 + np.clip(pull, -1.1, 1.1) + 0.12 * noise(x, y)
     far = trace(ang, rng, 160, steps=180, region=lambda r: (r.uniform(-150, C), r.uniform(-50, S + 50)))
     near = trace(ang, rng, 150, steps=200, region=lambda r: (r.uniform(-150, C - 100), r.uniform(100, S - 100)))
-    xs = np.linspace(260, S - 220, 7)
-    P = np.c_[xs, C + 120 * np.sin(xs / 300) + 25]
-    E = [(i, i + 1) for i in range(len(P) - 1)]
-    return far, near, P, E
+    # no nodes here: the current carries the motif on its own
+    return far, near, np.empty((0, 2)), []
 
 
 def m_resilience(rng):
@@ -225,19 +217,21 @@ def render(name, spec, seed):
             a, b = P[i], P[j]; mid = (a + b) / 2 + rng.normal(0, 0.1, 2) * np.linalg.norm(b - a)
             tt = np.linspace(0, 1, 30)[:, None]
             segs.append((1 - tt) ** 2 * a + 2 * (1 - tt) * tt * mid + tt ** 2 * b)
-        ax.add_collection(LineCollection(segs, colors="#f0d98a", linewidths=1.1, alpha=0.45))
+        ax.add_collection(LineCollection(segs, colors=spec["near"][0], linewidths=0.8, alpha=0.30))
     deg = np.zeros(len(P))
     for i, j in E:
         deg[i] += 1; deg[j] += 1
-    size = 26 + 14 * deg
-    ax.scatter(P[:, 0], P[:, 1], s=size * 1.9, c="#1e160e", linewidths=0, zorder=4, alpha=0.85)
-    ax.scatter(P[:, 0], P[:, 1], s=size, c="#f7eccc", linewidths=0, zorder=5)
+    size = 6 + 5 * deg
     near_img = to_img(fig)
-    fig, ax = layer()
-    hubs = np.argsort(deg)[-3:] if len(P) > 3 else np.arange(len(P))
-    ax.scatter(P[hubs, 0], P[hubs, 1], s=size[hubs] * 70, c="#f0c060", linewidths=0, alpha=0.5)
-    img = Image.alpha_composite(img, to_img(fig).filter(ImageFilter.GaussianBlur(30)))
     img = Image.alpha_composite(img, near_img)
+    if len(P):
+        # nodes as points of light: a soft halo in the topic colour, then a small warm core
+        fig, ax = layer()
+        ax.scatter(P[:, 0], P[:, 1], s=size * 60, c=spec["near"][0], linewidths=0, alpha=0.55)
+        img = Image.alpha_composite(img, to_img(fig).filter(ImageFilter.GaussianBlur(18)))
+        fig, ax = layer()
+        ax.scatter(P[:, 0], P[:, 1], s=size * 6, c="#fff4d6", linewidths=0, alpha=0.9)
+        img = Image.alpha_composite(img, to_img(fig).filter(ImageFilter.GaussianBlur(2.5)))
 
     arr = np.asarray(img.convert("RGB")).astype(float) + rng.normal(0, 5, (S, S, 1))
     img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).convert("RGBA")

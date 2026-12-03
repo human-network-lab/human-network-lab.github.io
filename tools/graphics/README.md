@@ -30,7 +30,7 @@ python3 tools/graphics/research_circles.py /tmp/hnl/circles
 ```
 
 Writes one 600 px PNG per topic and `_sheet.png` with all five side by side.
-The site uses them at 420 px in `static/media/research/` as `<topic>-circle.png`.
+The site uses them at 420 px in `static/media/research/` as `<topic>-glow.png` (since 2026-12-03; earlier `<topic>-circle.png`).
 When a circle is redrawn, give the file a new name (and update
 `content/research/index.md`), otherwise browsers keep showing the cached old image. Each topic has its colours in `TOPICS` and its motif in an `m_…`
 function; a new topic needs one entry in each, plus a line in `MOTIFS`.
