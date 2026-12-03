@@ -122,7 +122,7 @@ html {
   margin-bottom: 0.75rem;
 }
 
-// Homepage banner: generative threads with a network (hero-threads.jpg, deep
+// Homepage banner: generative threads with a network (hero-glow.jpg, deep
 // brown); the dark page swaps in the near-black version. The banner is dark in
 // both modes, so the title is always light.
 
@@ -138,7 +138,7 @@ html {
 
 .dark .carousel-item {
   background-color: #18160f !important;
-  background-image: url('/media/hero-threads-dark.jpg') !important;
+  background-image: url('/media/hero-glow-dark.jpg') !important;
 }
 
 // Narrow screens: the slider's fixed 6rem side margins leave no room for the

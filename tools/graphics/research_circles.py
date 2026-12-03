@@ -1,5 +1,6 @@
 """Research-topic circles in the banner style: deep brown ground, soft colour
-washes, blurred far threads, crisp near threads, a few glowing nodes.
+washes, blurred far threads, crisp near threads, nodes as points of light
+(unlinked lit points on the lines in Polyrhythms and Flow state).
 Each topic has its own thread colours and a motif:
 
   reorganization  modules: four clusters, dense inside, a few links between
@@ -34,10 +35,12 @@ TOPICS = {
         far=["#7a4434", "#8a5a40", "#6a4a3a"], near=["#e8925a", "#d8704a", "#e2c464", "#f2b08a"]),
     "polyrhythms": dict(
         wash=[(60, 110, 112), (90, 130, 120), (180, 130, 60)],
-        far=["#3f6a68", "#4f7a70", "#6a6a50"], near=["#7fb3ab", "#a8d0c2", "#d8b43c", "#e2c464"]),
+        far=["#3f6a68", "#4f7a70", "#6a6a50"], near=["#7fb3ab", "#a8d0c2", "#d8b43c", "#e2c464"],
+        node_scale=3.5),   # unlinked nodes, so they get a size of their own
     "flow-state": dict(
         wash=[(220, 170, 80), (200, 140, 60), (240, 200, 120)],
-        far=["#8a6a3a", "#9a7a44", "#7a5a34"], near=["#f0d98a", "#f3ecdc", "#e2c464", "#d8b43c"]),
+        far=["#8a6a3a", "#9a7a44", "#7a5a34"], near=["#f0d98a", "#f3ecdc", "#e2c464", "#d8b43c"],
+        node_scale=3.5),
     "stress-and-resilience": dict(
         wash=[(110, 120, 60), (150, 80, 50), (80, 110, 90)],
         far=["#5f6a3a", "#7a4a34", "#4f6a58"], near=["#b9cc8a", "#9cc4a0", "#e07a4e", "#d8954a", "#c9a55a"]),
@@ -102,11 +105,11 @@ def m_reorganization(rng):
     near = trace(ang, rng, 120, steps=110, region=lambda r: tuple(centers[r.integers(4)] + r.normal(0, 140, 2)))
     nodes, mod = [], []
     for m, c in enumerate(centers):
-        for _ in range(7):
-            nodes.append(c + rng.normal(0, 75, 2)); mod.append(m)
+        for _ in range(4):
+            nodes.append(c + rng.normal(0, 70, 2)); mod.append(m)
     P = np.array(nodes); mod = np.array(mod)
-    E = [(i, j) for i in range(len(P)) for j in range(i + 1, len(P)) if mod[i] == mod[j] and rng.random() < 0.45]
-    E += [(i, j) for i, j in [(0, 8), (9, 20), (15, 25), (3, 22), (10, 17)]]
+    E = [(i, j) for i in range(len(P)) for j in range(i + 1, len(P)) if mod[i] == mod[j] and rng.random() < 0.6]
+    E += [(i, j) for i, j in [(0, 5), (6, 13), (9, 14), (3, 10)]]   # a few links between modules
     return far, near, P, E
 
 
@@ -151,15 +154,17 @@ def m_polyrhythms(rng):
     for k in range(30):   # faint cross-rhythm weaving between rings
         r = 290 + 120 * np.sin(3 * th + rng.normal(0, 0.05)) * np.sin(2 * th + 0.6)
         far.append(np.c_[C + r * np.cos(th), C + r * np.sin(th)])
+    # lit beats on the rings: on each ring the crest nearest the top, and on the two
+    # outer rings also the crest on the opposite side (five points in all)
     P = []
-    for R, a, m, ph in rings:
-        for q in range(m):
-            t0 = (np.pi / 2 - ph) / m + 2 * np.pi * q / m
-            rr = R + a
-            P.append((C + rr * np.cos(t0), C + rr * np.sin(t0)))
-    P = np.array(P)
-    E = [(0, 2), (1, 4), (2, 5), (3, 7), (4, 8), (2, 6)]
-    return far, near, P, E
+    for i, (R, a, m, ph) in enumerate(rings):
+        crests = [(np.pi / 2 - ph) / m + 2 * np.pi * q / m for q in range(m)]
+        dist = lambda t, ref: abs(np.angle(np.exp(1j * (t - ref))))
+        t0 = min(crests, key=lambda t: dist(t, np.pi * 0.62))
+        picks = [t0] + ([max(crests, key=lambda t: dist(t, t0))] if i > 0 else [])
+        for t in picks:
+            P.append((C + (R + a) * np.cos(t), C + (R + a) * np.sin(t)))
+    return far, near, np.array(P), []
 
 def m_flow(rng):
     noise = smooth_noise(9, 0.7)
@@ -168,10 +173,19 @@ def m_flow(rng):
         return 0.18 + np.clip(pull, -1.1, 1.1) + 0.12 * noise(x, y)
     far = trace(ang, rng, 160, steps=180, region=lambda r: (r.uniform(-150, C), r.uniform(-50, S + 50)))
     near = trace(ang, rng, 150, steps=200, region=lambda r: (r.uniform(-150, C - 100), r.uniform(100, S - 100)))
-    xs = np.linspace(260, S - 220, 7)
-    P = np.c_[xs, C + 120 * np.sin(xs / 300) + 25]
-    E = [(i, i + 1) for i in range(len(P) - 1)]
-    return far, near, P, E
+    # five lit points lying on threads inside the current, spaced apart
+    P = []
+    for _ in range(4000):
+        p = near[rng.integers(len(near))]
+        q = p[rng.integers(int(len(p) * 0.35), int(len(p) * 0.9))]
+        if not (C - 220 < q[0] < S - 170 and abs(q[1] - (C + 120 * np.sin(q[0] / 300))) < 150):
+            continue
+        if P and min(np.hypot(*(np.array(P) - q).T)) < 150:
+            continue
+        P.append(q)
+        if len(P) == 5:
+            break
+    return far, near, np.array(P), []
 
 
 def m_resilience(rng):
@@ -225,19 +239,21 @@ def render(name, spec, seed):
             a, b = P[i], P[j]; mid = (a + b) / 2 + rng.normal(0, 0.1, 2) * np.linalg.norm(b - a)
             tt = np.linspace(0, 1, 30)[:, None]
             segs.append((1 - tt) ** 2 * a + 2 * (1 - tt) * tt * mid + tt ** 2 * b)
-        ax.add_collection(LineCollection(segs, colors="#f0d98a", linewidths=1.1, alpha=0.45))
+        ax.add_collection(LineCollection(segs, colors=spec["near"][0], linewidths=0.8, alpha=0.30))
     deg = np.zeros(len(P))
     for i, j in E:
         deg[i] += 1; deg[j] += 1
-    size = 26 + 14 * deg
-    ax.scatter(P[:, 0], P[:, 1], s=size * 1.9, c="#1e160e", linewidths=0, zorder=4, alpha=0.85)
-    ax.scatter(P[:, 0], P[:, 1], s=size, c="#f7eccc", linewidths=0, zorder=5)
+    size = (6 + 5 * deg) * spec.get("node_scale", 1.0)
     near_img = to_img(fig)
-    fig, ax = layer()
-    hubs = np.argsort(deg)[-3:] if len(P) > 3 else np.arange(len(P))
-    ax.scatter(P[hubs, 0], P[hubs, 1], s=size[hubs] * 70, c="#f0c060", linewidths=0, alpha=0.5)
-    img = Image.alpha_composite(img, to_img(fig).filter(ImageFilter.GaussianBlur(30)))
     img = Image.alpha_composite(img, near_img)
+    if len(P):
+        # nodes as points of light: a soft halo in the topic colour, then a small warm core
+        fig, ax = layer()
+        ax.scatter(P[:, 0], P[:, 1], s=size * 60, c=spec["near"][0], linewidths=0, alpha=0.55)
+        img = Image.alpha_composite(img, to_img(fig).filter(ImageFilter.GaussianBlur(18)))
+        fig, ax = layer()
+        ax.scatter(P[:, 0], P[:, 1], s=size * 6, c="#fff4d6", linewidths=0, alpha=0.9)
+        img = Image.alpha_composite(img, to_img(fig).filter(ImageFilter.GaussianBlur(2.5)))
 
     arr = np.asarray(img.convert("RGB")).astype(float) + rng.normal(0, 5, (S, S, 1))
     img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).convert("RGBA")
