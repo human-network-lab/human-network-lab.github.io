@@ -114,7 +114,7 @@ def network(ax, rng, paths, n_nodes=44, k=3, xmin=0.50):
         t = np.linspace(0, 1, 30)[:, None]
         segs.append((1 - t) ** 2 * a + 2 * (1 - t) * t * mid + t ** 2 * b)
         ws.append(0.5 + 0.12 * (deg[i] + deg[j]))
-    ax.add_collection(LineCollection(segs, colors=EDGE, linewidths=ws, alpha=0.40))
+    ax.add_collection(LineCollection(segs, colors=EDGE, linewidths=np.array(ws) * 0.8, alpha=0.28))
     size = 7 + 7 * deg ** 1.3
     hubs = np.argsort(deg)[-6:]
     return P, size, hubs
@@ -155,14 +155,18 @@ def main():
     near = strands(ax, rng, 280, W * 0.50, W * 1.05, NEAR, (0.7, 3.0), 0.45)
     strands(ax, rng, 50, W * 0.58, W * 1.0, HI, (0.5, 1.2), 0.40)
     P, size, hubs = network(ax, rng, near)
-    ax.scatter(P[:, 0], P[:, 1], s=size * 1.9, c="#1e160e", linewidths=0, zorder=4, alpha=0.85)
-    ax.scatter(P[:, 0], P[:, 1], s=size, c=NODE, linewidths=0, zorder=5)
     near_img = to_img(fig)
-    fig, ax = layer()
-    ax.scatter(P[hubs, 0], P[hubs, 1], s=size[hubs] * 60, c="#f0c060", linewidths=0, alpha=0.55)
-    glow = to_img(fig).filter(ImageFilter.GaussianBlur(28))
-    img = Image.alpha_composite(img, glow)
     img = Image.alpha_composite(img, near_img)
+    # nodes as points of light, as in the research circles: a soft gold halo, then a small warm core
+    fig, ax = layer()
+    ax.scatter(P[:, 0], P[:, 1], s=size * 14, c="#e2b84a", linewidths=0, alpha=0.55)
+    img = Image.alpha_composite(img, to_img(fig).filter(ImageFilter.GaussianBlur(16)))
+    fig, ax = layer()
+    ax.scatter(P[hubs, 0], P[hubs, 1], s=size[hubs] * 60, c="#f0c060", linewidths=0, alpha=0.35)
+    img = Image.alpha_composite(img, to_img(fig).filter(ImageFilter.GaussianBlur(28)))
+    fig, ax = layer()
+    ax.scatter(P[:, 0], P[:, 1], s=size * 0.9, c="#fff4d6", linewidths=0, alpha=0.95)
+    img = Image.alpha_composite(img, to_img(fig).filter(ImageFilter.GaussianBlur(2.0)))
 
     # 5 grain
     noise = rng.normal(0, 6, (H, W, 1)).repeat(3, axis=2)

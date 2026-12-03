@@ -17,8 +17,11 @@ python3 tools/graphics/banner.py /tmp/hnl black 11
 The number is the random seed: 11 is the version on the site, any other
 number gives a new composition in the same style. The site uses JPEGs:
 
-- `assets/media/hero-threads.jpg` ← brown (set in `content/_index.md`)
-- `static/media/hero-threads-dark.jpg` ← black (swapped in by `assets/scss/custom.scss` in dark mode)
+- `assets/media/hero-glow.jpg` ← brown (set in `content/_index.md`)
+- `static/media/hero-glow-dark.jpg` ← black (swapped in by `assets/scss/custom.scss` in dark mode)
+
+When the banner is redrawn, give the JPEGs new names (and update both places),
+otherwise browsers keep the cached old image.
 
 Convert with Pillow at 2880 px wide, quality 76 (about 280 KB each):
 `im = Image.open(png).convert("RGB"); im.resize((2880, round(im.height * 2880 / im.width)), Image.LANCZOS).save(jpg, quality=76, optimize=True, progressive=True)`.
@@ -45,4 +48,4 @@ Writes `mark.svg` and a 512 px `icon.png`. The site uses them as
 `static/media/hnl-mark.svg` (beside the name in the navbar, set in
 `assets/scss/custom.scss`) and `assets/media/icon.png` (browser tab icon).
 `assets/media/sharing.jpg` (1200 × 630, the picture shown when a link to the
-site is shared) is a crop of the right-hand part of `hero-threads.jpg`.
+site is shared) is a crop of the right-hand part of `hero-glow.jpg`.

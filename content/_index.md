@@ -13,7 +13,7 @@ sections:
           align: left
           background:
             image:
-              filename: hero-threads.jpg
+              filename: hero-glow.jpg
             position: right center
             color: '#2c1f14'
     design:
