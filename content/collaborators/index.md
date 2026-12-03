@@ -38,7 +38,7 @@ sections:
         <div class="hnl-collab">
         <div class="hnl-collab-name">Maria Ángeles Serrano</div>
         <div class="hnl-collab-lab"><a href="https://mappingcomplexity.net/mainpage/" target="_blank" rel="noopener">Mapping Complexity Lab</a></div>
-        <div class="hnl-collab-inst">Universitat de Barcelona</div>
+        <div class="hnl-collab-inst">University of Barcelona</div>
         </div>
         </div>
     design:
