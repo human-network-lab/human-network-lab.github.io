@@ -20,8 +20,8 @@ number gives a new composition in the same style. The site uses JPEGs:
 - `assets/media/hero-threads.jpg` ← brown (set in `content/_index.md`)
 - `static/media/hero-threads-dark.jpg` ← black (swapped in by `assets/scss/custom.scss` in dark mode)
 
-Convert with Pillow, quality about 87:
-`Image.open(png).convert("RGB").save(jpg, quality=87, optimize=True, progressive=True)`.
+Convert with Pillow at 2880 px wide, quality 76 (about 280 KB each):
+`im = Image.open(png).convert("RGB"); im.resize((2880, round(im.height * 2880 / im.width)), Image.LANCZOS).save(jpg, quality=76, optimize=True, progressive=True)`.
 
 ## Research circles
 

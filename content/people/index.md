@@ -22,7 +22,7 @@ sections:
   - block: markdown
     content:
       text: |
-        {{% cta cta_link="../collaborators/" cta_text="See our collaborators →" %}}
+        <p class="hnl-more"><a href="../collaborators/">See our collaborators ›</a></p>
     design:
       columns: '1'
 ---

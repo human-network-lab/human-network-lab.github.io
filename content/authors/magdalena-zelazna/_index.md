@@ -1,4 +1,7 @@
 ---
+# Publish only the resized photos, not the original file
+build:
+  publishResources: false
 # Display name
 title: Magdalena Żelazna
 

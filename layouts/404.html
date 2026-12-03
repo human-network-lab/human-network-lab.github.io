@@ -1,0 +1,18 @@
+{{- define "main" -}}
+{{/* Project override of the theme's 404 page: a short note and the main
+     sections, instead of a list of recent pages. */}}
+<div class="universal-wrapper pt-3 hnl-404">
+
+  <h1>Page not found</h1>
+
+  <p>This page does not exist, or it has moved. These are the main parts of the site:</p>
+
+  <ul class="hnl-404-links">
+    {{ range site.Menus.main }}
+    <li><a href="{{ .URL | relLangURL }}">{{ .Name }}</a></li>
+    {{ end }}
+    <li><a href="{{ site.Home.RelPermalink }}">Home</a></li>
+  </ul>
+
+</div>
+{{- end -}}
