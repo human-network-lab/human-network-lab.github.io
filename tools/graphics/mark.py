@@ -16,12 +16,16 @@ DISC, RING = "#2a1d12", "#b08a3a"
 THREADS = ["#c9a55a", "#e8925a", "#d8b43c", "#6f8f8c"]
 NODE, HUB = "#f7eccc", "#f0d98a"
 
-# Nodes in a unit square centred on (0, 0); the hub sits slightly off centre.
-nodes = {"a": (-0.52, 0.30), "b": (-0.18, -0.50), "c": (0.10, 0.12),
-         "d": (0.50, 0.42), "e": (0.48, -0.32), "f": (-0.30, 0.62)}
+# Nodes around a central hub, spread evenly but not symmetrically, so the
+# mark sits balanced in its circle.
+import math
+_ring = [(100, 0.56), (172, 0.60), (238, 0.55), (312, 0.60), (28, 0.57)]
+nodes = {"c": (0.0, 0.0)}
+for k, (deg, r) in zip("abdef", _ring):
+    nodes[k] = (r * math.cos(math.radians(deg)), r * math.sin(math.radians(deg)))
 hub = "c"
-edges = [("a", "c", 0.18), ("b", "c", -0.22), ("c", "d", 0.20), ("c", "e", -0.15),
-         ("a", "f", -0.25), ("f", "d", 0.30), ("b", "e", 0.28), ("a", "b", 0.22)]
+edges = [("c", "a", 0.16), ("c", "b", -0.18), ("c", "d", 0.17), ("c", "e", -0.15), ("c", "f", 0.18),
+         ("a", "b", -0.22), ("d", "e", -0.22), ("f", "a", -0.24)]
 
 
 def curve(p, q, bend):
