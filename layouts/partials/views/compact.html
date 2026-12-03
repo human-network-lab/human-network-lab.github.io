@@ -32,11 +32,11 @@
   <div class="mr-3 hnl-thumb">
     {{ $resource := partial "blox-core/functions/get_featured_image.html" $item }}
     {{ with $resource }}
-      {{/* Square thumbnail, made at 2x for sharp display at 96 px; Smart crop keeps faces in frame */}}
-      {{ $image := .Fill (printf "192x192 %s" ($item.Params.image.focal_point | default "Smart")) }}
+      {{/* Rectangular thumbnail as in the theme, made at 2x for sharp display at 150 x 98 px */}}
+      {{ $image := .Fill (printf "300x195 %s" ($item.Params.image.focal_point | default "Center")) }}
       {{ if ne $image.MediaType.SubType "gif" }}{{ $image = $image.Process "webp" }}{{ end }}
       <a href="{{$link}}" {{ $target | safeHTMLAttr }}>
-        <img src="{{ $image.RelPermalink }}" height="96" width="96"
+        <img src="{{ $image.RelPermalink }}" height="98" width="150"
             alt="{{ $item.Title }}" loading="lazy">
       </a>
     {{end}}

@@ -612,7 +612,7 @@ h2#keywords + ul {
   font-size: 1.05rem;
 }
 
-// News lists: square thumbnails with softly rounded corners, top edge on the
+// News lists: thumbnails with softly rounded corners, top edge on the
 // first line of the title (layouts/partials/views/compact.html)
 
 .view-compact.media {
@@ -620,12 +620,12 @@ h2#keywords + ul {
 }
 
 .hnl-thumb {
-  flex: 0 0 96px;
+  flex: 0 0 150px;
   padding-top: 0.15rem;
 
   img {
-    width: 96px;
-    height: 96px;
+    width: 150px;
+    height: 98px;
     object-fit: cover;
     border-radius: 6px;
     display: block;
@@ -638,6 +638,6 @@ h2#keywords + ul {
 }
 
 @media (max-width: 575px) {
-  .hnl-thumb { flex-basis: 72px; }
-  .hnl-thumb img { width: 72px; height: 72px; }
+  .hnl-thumb { flex-basis: 100px; }
+  .hnl-thumb img { width: 100px; height: 65px; }
 }
