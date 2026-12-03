@@ -1,6 +1,6 @@
 """Research-topic circles in the banner style: deep brown ground, soft colour
 washes, blurred far threads, crisp near threads, nodes as points of light
-(three in Polyrhythms, none in Flow state).
+(unlinked lit points on the lines in Polyrhythms and Flow state).
 Each topic has its own thread colours and a motif:
 
   reorganization  modules: four clusters, dense inside, a few links between
@@ -36,10 +36,11 @@ TOPICS = {
     "polyrhythms": dict(
         wash=[(60, 110, 112), (90, 130, 120), (180, 130, 60)],
         far=["#3f6a68", "#4f7a70", "#6a6a50"], near=["#7fb3ab", "#a8d0c2", "#d8b43c", "#e2c464"],
-        node_scale=1.9),   # only three nodes here, so each one is a little larger
+        node_scale=3.5),   # unlinked nodes, so they get a size of their own
     "flow-state": dict(
         wash=[(220, 170, 80), (200, 140, 60), (240, 200, 120)],
-        far=["#8a6a3a", "#9a7a44", "#7a5a34"], near=["#f0d98a", "#f3ecdc", "#e2c464", "#d8b43c"]),
+        far=["#8a6a3a", "#9a7a44", "#7a5a34"], near=["#f0d98a", "#f3ecdc", "#e2c464", "#d8b43c"],
+        node_scale=3.5),
     "stress-and-resilience": dict(
         wash=[(110, 120, 60), (150, 80, 50), (80, 110, 90)],
         far=["#5f6a3a", "#7a4a34", "#4f6a58"], near=["#b9cc8a", "#9cc4a0", "#e07a4e", "#d8954a", "#c9a55a"]),
@@ -153,13 +154,17 @@ def m_polyrhythms(rng):
     for k in range(30):   # faint cross-rhythm weaving between rings
         r = 290 + 120 * np.sin(3 * th + rng.normal(0, 0.05)) * np.sin(2 * th + 0.6)
         far.append(np.c_[C + r * np.cos(th), C + r * np.sin(th)])
-    # three nodes, one lit beat on each rhythm: the crest of each ring nearest the top
+    # lit beats on the rings: on each ring the crest nearest the top, and on the two
+    # outer rings also the crest on the opposite side (five points in all)
     P = []
-    for R, a, m, ph in rings:
+    for i, (R, a, m, ph) in enumerate(rings):
         crests = [(np.pi / 2 - ph) / m + 2 * np.pi * q / m for q in range(m)]
-        t0 = min(crests, key=lambda t: abs(np.angle(np.exp(1j * (t - np.pi * 0.62)))))
-        P.append((C + (R + a) * np.cos(t0), C + (R + a) * np.sin(t0)))
-    return far, near, np.array(P), [(0, 1), (1, 2)]
+        dist = lambda t, ref: abs(np.angle(np.exp(1j * (t - ref))))
+        t0 = min(crests, key=lambda t: dist(t, np.pi * 0.62))
+        picks = [t0] + ([max(crests, key=lambda t: dist(t, t0))] if i > 0 else [])
+        for t in picks:
+            P.append((C + (R + a) * np.cos(t), C + (R + a) * np.sin(t)))
+    return far, near, np.array(P), []
 
 def m_flow(rng):
     noise = smooth_noise(9, 0.7)
@@ -168,8 +173,19 @@ def m_flow(rng):
         return 0.18 + np.clip(pull, -1.1, 1.1) + 0.12 * noise(x, y)
     far = trace(ang, rng, 160, steps=180, region=lambda r: (r.uniform(-150, C), r.uniform(-50, S + 50)))
     near = trace(ang, rng, 150, steps=200, region=lambda r: (r.uniform(-150, C - 100), r.uniform(100, S - 100)))
-    # no nodes here: the current carries the motif on its own
-    return far, near, np.empty((0, 2)), []
+    # five lit points lying on threads inside the current, spaced apart
+    P = []
+    for _ in range(4000):
+        p = near[rng.integers(len(near))]
+        q = p[rng.integers(int(len(p) * 0.35), int(len(p) * 0.9))]
+        if not (C - 220 < q[0] < S - 170 and abs(q[1] - (C + 120 * np.sin(q[0] / 300))) < 150):
+            continue
+        if P and min(np.hypot(*(np.array(P) - q).T)) < 150:
+            continue
+        P.append(q)
+        if len(P) == 5:
+            break
+    return far, near, np.array(P), []
 
 
 def m_resilience(rng):
