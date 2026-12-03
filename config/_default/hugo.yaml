@@ -4,7 +4,7 @@
 # This file is formatted using YAML syntax - learn more at https://learnxinyminutes.com/docs/yaml/
 
 title: Human Network Lab # Website name
-baseURL: 'https://humannetworklab.org/' # Website URL — update once your domain is registered
+baseURL: 'https://human-network-lab.umk.pl/' # Website URL — UMK hosting (UCI), live since 2026-10-16
 
 ############################
 ## LANGUAGE
