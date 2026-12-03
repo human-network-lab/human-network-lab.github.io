@@ -22,7 +22,7 @@ sections:
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 0.7rem; margin-bottom: 2.75rem;">
         <div style="flex: 0 0 180px;"></div>
-        <p style="flex: 1 1 260px; min-width: 0; font-size: 0.9rem; opacity: 0.65; margin: 0;">network neuroscience · neuroplasticity · modularity · integration and segregation · learning and training · time-varying dynamics · network geometry</p>
+        <p class="hnl-keywords" style="flex: 1 1 260px; min-width: 0; margin: 0;"><span>network neuroscience</span><span>neuroplasticity</span><span>modularity</span><span>integration and segregation</span><span>learning and training</span><span>time-varying dynamics</span><span>network geometry</span></p>
         </div>
 
         <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
@@ -34,7 +34,7 @@ sections:
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 0.7rem; margin-bottom: 2.75rem;">
         <div style="flex: 0 0 180px;"></div>
-        <p style="flex: 1 1 260px; min-width: 0; font-size: 0.9rem; opacity: 0.65; margin: 0;">interoception · cardiac and respiratory coupling · autonomic dynamics · embodied cognition</p>
+        <p class="hnl-keywords" style="flex: 1 1 260px; min-width: 0; margin: 0;"><span>interoception</span><span>cardiac and respiratory coupling</span><span>autonomic dynamics</span><span>embodied cognition</span></p>
         </div>
 
         <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
@@ -46,7 +46,7 @@ sections:
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 0.7rem; margin-bottom: 2.75rem;">
         <div style="flex: 0 0 180px;"></div>
-        <p style="flex: 1 1 260px; min-width: 0; font-size: 0.9rem; opacity: 0.65; margin: 0;">entrainment · neural oscillations · nested timescales · musical training · sensorimotor coordination · wellbeing</p>
+        <p class="hnl-keywords" style="flex: 1 1 260px; min-width: 0; margin: 0;"><span>entrainment</span><span>neural oscillations</span><span>nested timescales</span><span>musical training</span><span>sensorimotor coordination</span><span>wellbeing</span></p>
         </div>
 
         <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
@@ -58,7 +58,7 @@ sections:
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 0.7rem; margin-bottom: 2.75rem;">
         <div style="flex: 0 0 180px;"></div>
-        <p style="flex: 1 1 260px; min-width: 0; font-size: 0.9rem; opacity: 0.65; margin: 0;">absorbed attention · effortless control · arousal regulation · optimal experience</p>
+        <p class="hnl-keywords" style="flex: 1 1 260px; min-width: 0; margin: 0;"><span>absorbed attention</span><span>effortless control</span><span>arousal regulation</span><span>optimal experience</span></p>
         </div>
 
         <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
@@ -70,7 +70,7 @@ sections:
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 0.7rem; margin-bottom: 1rem;">
         <div style="flex: 0 0 180px;"></div>
-        <p style="flex: 1 1 260px; min-width: 0; font-size: 0.9rem; opacity: 0.65; margin: 0;">allostatic regulation · recovery dynamics · network flexibility · human ecology · individual differences</p>
+        <p class="hnl-keywords" style="flex: 1 1 260px; min-width: 0; margin: 0;"><span>allostatic regulation</span><span>recovery dynamics</span><span>network flexibility</span><span>human ecology</span><span>individual differences</span></p>
         </div>
 
         </div>
