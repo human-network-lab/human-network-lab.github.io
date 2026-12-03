@@ -1,0 +1,12 @@
+{{/* Site footer: one short line, copyright, licence and news feed.
+     Replaces the theme footer (separate licence line, Creative Commons
+     icon row and the "Published with" line). */}}
+<footer class="site-footer hnl-footer">
+  <p class="powered-by">
+    © {{ now.Year }} Human Network Lab
+    <span class="hnl-sep">·</span>
+    <a href="https://creativecommons.org/licenses/by-nc-nd/4.0" rel="noopener noreferrer" target="_blank">CC BY-NC-ND 4.0</a>
+    <span class="hnl-sep">·</span>
+    <a href="{{ "post/index.xml" | relURL }}">News feed (RSS)</a>
+  </p>
+</footer>

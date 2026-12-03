@@ -83,7 +83,7 @@ sections:
       title:
       subtitle:
       text: |
-        <div style="max-width: 900px; margin: 1rem auto 0; padding-top: 2.5rem; border-top: 1px solid rgba(128,128,128,0.2);">
+        <div class="hnl-partners" style="max-width: 900px; margin: 0 auto;">
           <p style="text-align: center; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.55; margin-bottom: 2rem;">
             Part of
           </p>
