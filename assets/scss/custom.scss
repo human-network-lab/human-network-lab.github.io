@@ -183,8 +183,13 @@ html {
   display: grid;
   grid-template-columns: 3.25rem 1fr;
   column-gap: 1rem;
-  margin-bottom: 1.6rem !important;
-  line-height: 1.5;
+  margin-bottom: 1.15rem !important;
+  line-height: 1.4;
+}
+
+// Publications page: a little more air between the title and the first entry
+#container-publications {
+  margin-top: 1.75rem;
 }
 
 .hnl-pub-year {
@@ -213,7 +218,7 @@ html {
 .hnl-pub-authors {
   font-size: 0.9rem;
   color: $hnl-ink-soft;
-  margin: 0.15rem 0 0.1rem;
+  margin: 0.1rem 0 0;
 
   // The lab's own author name stays bold, as before.
 }
