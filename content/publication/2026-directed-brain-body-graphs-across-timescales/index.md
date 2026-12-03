@@ -1,7 +1,7 @@
 ---
 title: "Directed Brain–Body Graphs Across Timescales"
 authors:
-- "Luís Alexandre"
+- "Alexandre, L. A."
 - "Karolina Finc"
 date: "2026-11-23T00:00:00Z"
 publication_types: ["article"]
