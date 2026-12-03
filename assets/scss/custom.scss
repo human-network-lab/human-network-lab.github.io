@@ -459,3 +459,16 @@ html {
   .hnl-collab-name { color: $hnl-dark-ink; }
   .hnl-collab-inst { color: $hnl-dark-ink-soft; }
 }
+
+// Join Us: subheadings one step below the page title, like the names on
+// Collaborators, so the page keeps the same hierarchy as the others
+
+.hnl-join {
+  margin-top: 2.25rem;
+
+  h2 {
+    font-size: 1.2rem !important;
+    font-weight: 500;
+    margin-top: 0;
+  }
+}
