@@ -1,0 +1,6 @@
+{{/* Light mode by default. Hugo Blox otherwise follows the visitor's system
+     setting (wcTheme 2 = auto). A visitor's own choice from the day/night
+     toggle is kept in localStorage and is never overwritten here. */}}
+<script>
+  try { if (localStorage.getItem('wcTheme') === null) localStorage.setItem('wcTheme', '0'); } catch (e) {}
+</script>
