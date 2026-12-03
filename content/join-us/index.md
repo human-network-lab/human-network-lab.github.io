@@ -11,7 +11,7 @@ sections:
       text: |
         We do not have any actively funded openings right now. That said, we are always glad to hear from motivated people who share our interest in network neuroscience, brain-body interaction, and the other themes on our [Research](../research/) page — reach out and introduce yourself.
 
-        <div style="max-width: 760px; margin: 2.5rem auto 0;">
+        <div class="hnl-join">
 
         <div style="margin-bottom: 2.25rem;">
         <h2 style="margin-bottom: 0.6rem;">PhD students</h2>

@@ -371,3 +371,104 @@ html {
   border-color: $hnl-dark-rule;
   background: rgba(216, 180, 60, 0.08);
 }
+
+// Contact page: same reading column, calm map, small ochre icons
+
+.home-section.wg-contact .container {
+  max-width: $hnl-measure;
+}
+
+.wg-contact {
+  .fa-ul {
+    margin-left: 2.2rem;
+  }
+
+  .fa-li.fa-2x {
+    font-size: 1.15rem;
+    color: #9a6f17;
+    left: -2.2rem;
+    top: 0.25rem;
+  }
+
+  #map {
+    height: 320px;
+    border-radius: 6px;
+    border: 1px solid $hnl-rule;
+    overflow: hidden;
+  }
+
+  .leaflet-tile-pane {
+    filter: sepia(0.35) saturate(0.55) contrast(0.95) brightness(1.02);
+  }
+}
+
+.dark .wg-contact {
+  .fa-li.fa-2x { color: #d8b43c; }
+  #map { border-color: $hnl-dark-rule; }
+  .leaflet-tile-pane {
+    filter: grayscale(1) invert(0.9) sepia(0.35) brightness(0.9) contrast(0.9);
+  }
+}
+
+// Team page on phones: two people per row, smaller photos
+
+@media (max-width: 575px) {
+  .people-widget .people-person {
+    flex: 0 0 50%;
+    max-width: 50%;
+    margin-bottom: 1.5rem;
+  }
+
+  .people-widget .people-person .avatar {
+    max-width: 120px;
+  }
+
+  .people-widget .portrait-title h2 {
+    font-size: 1rem;
+  }
+
+  .people-widget .portrait-title h3 {
+    font-size: 0.7rem;
+  }
+}
+
+// Collaborators: name in the serif, lab as a link, institution in soft text
+
+.hnl-collab {
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.hnl-collab-name {
+  font-family: $sta-font-heading, Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: $hnl-ink;
+}
+
+.hnl-collab-lab {
+  font-size: 0.92rem;
+}
+
+.hnl-collab-inst {
+  font-size: 0.85rem;
+  color: $hnl-ink-soft;
+}
+
+.dark {
+  .hnl-collab-name { color: $hnl-dark-ink; }
+  .hnl-collab-inst { color: $hnl-dark-ink-soft; }
+}
+
+// Join Us: subheadings one step below the page title, like the names on
+// Collaborators, so the page keeps the same hierarchy as the others
+
+.hnl-join {
+  margin-top: 2.25rem;
+
+  h2 {
+    font-size: 1.2rem !important;
+    font-weight: 500;
+    margin-top: 0;
+  }
+}

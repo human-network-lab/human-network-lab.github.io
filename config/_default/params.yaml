@@ -117,3 +117,6 @@ extensions:
 publications:
   date_format: January 2006
   citation_style: apa
+
+# News posts show the date only, no "1 min read"
+reading_time: false

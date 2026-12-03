@@ -14,7 +14,7 @@ sections:
         <div style="margin: 3rem 0 0;">
 
         <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
-        <img src="/media/research/brain-network-reorganization.png" alt="" width="180" height="180" style="flex: 0 0 180px;">
+        <img src="/media/research/brain-network-reorganization-circle.png" alt="" width="180" height="180" style="flex: 0 0 180px;">
         <div style="flex: 1 1 260px; min-width: 0;">
         <h2 style="margin-top: 0; margin-bottom: 0.6rem;">Brain network reorganization</h2>
         <p style="line-height: 1.65; margin-bottom: 0;">The functional network of the human brain reorganizes across timescales: over seconds when the demands of a task change, over weeks of training, over years of development. We track how the balance between segregated and integrated processing shifts as the brain adapts. We ask whether fast changes during a task foreshadow the slower ones that come with learning.</p>
@@ -26,7 +26,7 @@ sections:
         </div>
 
         <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
-        <img src="/media/research/brain-body-interaction.png" alt="" width="180" height="180" style="flex: 0 0 180px;">
+        <img src="/media/research/brain-body-interaction-circle.png" alt="" width="180" height="180" style="flex: 0 0 180px;">
         <div style="flex: 1 1 260px; min-width: 0;">
         <h2 style="margin-top: 0; margin-bottom: 0.6rem;">Brain–body interaction</h2>
         <p style="line-height: 1.65; margin-bottom: 0;">The brain and the body regulate each other continuously: heartbeat and breathing set rhythms that neural activity follows, and the brain adjusts them to the demands of the moment. We treat the two as a single network and ask how their coupling changes with attention and effort, and how it differs between people.</p>
@@ -38,7 +38,7 @@ sections:
         </div>
 
         <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
-        <img src="/media/research/polyrhythms.png" alt="" width="180" height="180" style="flex: 0 0 180px;">
+        <img src="/media/research/polyrhythms-circle.png" alt="" width="180" height="180" style="flex: 0 0 180px;">
         <div style="flex: 1 1 260px; min-width: 0;">
         <h2 style="margin-top: 0; margin-bottom: 0.6rem;">Polyrhythms in the human and the world</h2>
         <p style="line-height: 1.65; margin-bottom: 0;">A polyrhythm — two or more rhythms with different periods sounding at the same time — is a basic pattern of music, and also of the body, where heartbeat, breathing and neural oscillations run nested within one another. We ask what happens when a person entrains to several rhythms at once, whether this ability can be trained, and what such training changes in attention, motor learning and wellbeing.</p>
@@ -50,7 +50,7 @@ sections:
         </div>
 
         <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
-        <img src="/media/research/flow-state.png" alt="" width="180" height="180" style="flex: 0 0 180px;">
+        <img src="/media/research/flow-state-circle.png" alt="" width="180" height="180" style="flex: 0 0 180px;">
         <div style="flex: 1 1 260px; min-width: 0;">
         <h2 style="margin-top: 0; margin-bottom: 0.6rem;">Flow state</h2>
         <p style="line-height: 1.65; margin-bottom: 0;">Flow state is full absorption in a task, in which effort is high yet feels effortless. We ask which configuration of the brain–body network accompanies it, and which conditions make it more likely to occur.</p>
@@ -62,7 +62,7 @@ sections:
         </div>
 
         <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
-        <img src="/media/research/stress-and-resilience.png" alt="" width="180" height="180" style="flex: 0 0 180px;">
+        <img src="/media/research/stress-and-resilience-circle.png" alt="" width="180" height="180" style="flex: 0 0 180px;">
         <div style="flex: 1 1 260px; min-width: 0;">
         <h2 style="margin-top: 0; margin-bottom: 0.6rem;">Stress and resilience</h2>
         <p style="line-height: 1.65; margin-bottom: 0;">Under stress, the brain–body network reconfigures to meet the demand and returns to its previous state once the demand has passed. We treat resilience as a property of this whole network and ask why its capacity to reconfigure and recover differs so much between people.</p>
