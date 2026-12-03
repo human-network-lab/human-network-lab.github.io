@@ -1,0 +1,35 @@
+# Site graphics
+
+The homepage banner and the five circles on the Research page are drawn by
+these two scripts, in the site palette (deep brown, ochre, gold, with a few
+accent colours). Nothing here is used by Hugo; the scripts only make images.
+
+Needs Python 3 with numpy, matplotlib and Pillow.
+
+## Banner
+
+```bash
+python3 tools/graphics/banner.py /tmp/hnl brown 11
+python3 tools/graphics/banner.py /tmp/hnl black 11
+```
+
+`brown` is the banner on the light page, `black` the one on the dark page.
+The number is the random seed: 11 is the version on the site, any other
+number gives a new composition in the same style. The site uses JPEGs:
+
+- `assets/media/hero-threads.jpg` ← brown (set in `content/_index.md`)
+- `static/media/hero-threads-dark.jpg` ← black (swapped in by `assets/scss/custom.scss` in dark mode)
+
+Convert with Pillow, quality about 87:
+`Image.open(png).convert("RGB").save(jpg, quality=87, optimize=True, progressive=True)`.
+
+## Research circles
+
+```bash
+python3 tools/graphics/research_circles.py /tmp/hnl/circles
+```
+
+Writes one 600 px PNG per topic and `_sheet.png` with all five side by side.
+The site uses them at 420 px in `static/media/research/` (file names match the
+topics). Each topic has its colours in `TOPICS` and its motif in an `m_…`
+function; a new topic needs one entry in each, plus a line in `MOTIFS`.
