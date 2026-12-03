@@ -11,7 +11,7 @@ sections:
       text: |
         The **Human Network Lab** studies the human brain and body as one interacting network. We use the tools of network neuroscience to ask how this network reorganizes across timescales, from seconds to years, and how its reorganization relates to behaviour.
 
-        <div style="max-width: 760px; margin: 2.5rem auto 0;">
+        <div style="margin: 3rem 0 0;">
 
         <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
         <img src="/media/research/brain-network-reorganization.png" alt="" width="180" height="180" style="flex: 0 0 180px;">
@@ -76,4 +76,5 @@ sections:
         </div>
     design:
       columns: '1'
+      css_class: hnl-wide
 ---
