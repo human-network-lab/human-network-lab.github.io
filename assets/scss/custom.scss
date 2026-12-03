@@ -322,3 +322,40 @@ html {
 
   .powered-by { color: $hnl-dark-ink-soft; }
 }
+
+// Team page: small group headings, like section labels
+
+.people-widget > .col-md-12 > h2 {
+  font-family: $sta-font-body, system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a6f17;
+  border-top: 1px solid $hnl-rule;
+  padding-top: 1.25rem;
+  margin-top: 0.25rem;
+  margin-bottom: 1.25rem !important;
+}
+
+.dark .people-widget > .col-md-12 > h2 {
+  color: #d8b43c;
+  border-top-color: $hnl-dark-rule;
+}
+
+// Lab mark beside the name in the navbar (static/media/hnl-mark.svg,
+// drawn by tools/graphics/mark.py)
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+
+  &::before {
+    content: "";
+    width: 30px;
+    height: 30px;
+    margin-right: 0.6rem;
+    background: url("/media/hnl-mark.svg") center / contain no-repeat;
+    flex-shrink: 0;
+  }
+}

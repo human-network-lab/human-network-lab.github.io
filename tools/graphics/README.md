@@ -33,3 +33,15 @@ Writes one 600 px PNG per topic and `_sheet.png` with all five side by side.
 The site uses them at 420 px in `static/media/research/` (file names match the
 topics). Each topic has its colours in `TOPICS` and its motif in an `m_…`
 function; a new topic needs one entry in each, plus a line in `MOTIFS`.
+
+## Lab mark
+
+```bash
+python3 tools/graphics/mark.py /tmp/hnl/mark
+```
+
+Writes `mark.svg` and a 512 px `icon.png`. The site uses them as
+`static/media/hnl-mark.svg` (beside the name in the navbar, set in
+`assets/scss/custom.scss`) and `assets/media/icon.png` (browser tab icon).
+`assets/media/sharing.jpg` (1200 × 630, the picture shown when a link to the
+site is shared) is a crop of the right-hand part of `hero-threads.jpg`.
