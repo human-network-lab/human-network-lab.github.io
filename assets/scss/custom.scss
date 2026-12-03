@@ -472,3 +472,64 @@ html {
     margin-top: 0;
   }
 }
+
+// Homepage: research topics strip under the quote
+
+.hnl-home-research .container {
+  max-width: 1000px !important;
+}
+
+.hnl-topics {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.hnl-topic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none !important;
+  color: $hnl-ink !important;
+
+  img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    margin-bottom: 0.75rem;
+    transition: transform 0.25s;
+  }
+
+  span {
+    font-family: $sta-font-heading, Georgia, serif;
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+
+  &:hover img { transform: scale(1.05); }
+  &:hover span { color: #7a5810; }
+}
+
+.dark .hnl-topic { color: $hnl-dark-ink !important; }
+.dark .hnl-topic:hover span { color: #e2c464; }
+
+.hnl-more {
+  margin-top: 1.75rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 767px) {
+  .hnl-topics {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem 0.75rem;
+  }
+  .hnl-topic img { width: 88px; height: 88px; }
+}
+
+@media (max-width: 420px) {
+  .hnl-topics { grid-template-columns: repeat(2, 1fr); }
+}
