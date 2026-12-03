@@ -1,0 +1,26 @@
+# Human Network Lab colour theme: warm paper and ink, one ochre accent.
+name = "HNL"
+
+[light]
+  primary = "#8a6414"          # dark ochre: buttons, accents
+  link = "#7a5810"
+  link_hover = "#4f3a0c"
+  background = "#f7f3ea"       # cream paper
+  menu_primary = "#f7f3ea"
+  menu_text = "#4a443a"
+  menu_text_active = "#7a5810"
+  menu_title = "#2a2620"
+  home_section_odd = "#f7f3ea"
+  home_section_even = "#f7f3ea"
+
+[dark]
+  primary = "#d8b43c"          # gold
+  link = "#e2c464"
+  link_hover = "#f0d98a"
+  background = "#18160f"       # warm near-black
+  menu_primary = "#18160f"
+  menu_text = "#c9c2ae"
+  menu_text_active = "#e2c464"
+  menu_title = "#ece6d6"
+  home_section_odd = "#18160f"
+  home_section_even = "#18160f"

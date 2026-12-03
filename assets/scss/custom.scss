@@ -1,0 +1,112 @@
+// Typography: families come from the active font pack (data/fonts/*.toml),
+// here only fallbacks, weights and tracking.
+
+h1, h2, h3, h4, h5, h6,
+.section-heading h1,
+.article-title,
+.portfolio-title {
+  font-family: $sta-font-heading, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+body {
+  font-family: $sta-font-body, system-ui, sans-serif;
+}
+
+.navbar,
+.navbar-nav .nav-link {
+  font-family: $sta-font-nav, system-ui, sans-serif;
+  font-weight: 500;
+}
+
+// Colours: warm paper and ink (data/themes/hnl.toml sets backgrounds and links)
+
+$hnl-ink: #2a2620;
+$hnl-ink-soft: #5c554a;
+$hnl-rule: #e2d9c6;
+$hnl-dark-ink: #ece6d6;
+$hnl-dark-ink-soft: #c9c2ae;
+$hnl-dark-rule: #34302a;
+
+html,
+body {
+  color: $hnl-ink;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: $hnl-ink;
+}
+
+.navbar-light {
+  box-shadow: none;
+  border-bottom: 1px solid $hnl-rule;
+}
+
+body.dark,
+.dark p, .dark li, .dark .article-style,
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6,
+.dark .article-title a {
+  color: $hnl-dark-ink;
+}
+
+.dark .navbar-light,
+.dark .navbar {
+  border-bottom-color: $hnl-dark-rule;
+}
+
+.dark .home-section,
+.dark .universal-wrapper {
+  color: $hnl-dark-ink;
+}
+
+.dark .article-metadata,
+.dark .text-muted,
+.dark .stream-meta {
+  color: $hnl-dark-ink-soft !important;
+}
+
+::selection {
+  background: rgba(216, 180, 60, 0.35);
+}
+
+// Layout: one narrow reading column, thin rules between sections,
+// headings aligned with the text (after sypian.ski)
+
+$hnl-measure: 760px;
+
+.home-section.wg-markdown .container,
+.home-section.wg-collection .container {
+  max-width: $hnl-measure;
+}
+
+.home-section {
+  padding: 3.5rem 0;
+}
+
+.home-section.wg-markdown + .home-section,
+.home-section.wg-collection + .home-section {
+  border-top: 1px solid $hnl-rule;
+}
+
+.dark .home-section.wg-markdown + .home-section,
+.dark .home-section.wg-collection + .home-section {
+  border-top-color: $hnl-dark-rule;
+}
+
+.home-section .section-heading {
+  text-align: left !important;
+}
+
+.home-section .section-heading h1 {
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.home-section .section-heading h1::after {
+  display: none;
+}
+
+html {
+  line-height: 1.7;
+}

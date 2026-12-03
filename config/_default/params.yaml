@@ -6,10 +6,10 @@
 # Appearance
 
 appearance:
-  theme_day: minimal
-  theme_night:
-  font: native
-  font_size: L
+  theme_day: hnl
+  theme_night: hnl
+  font: hnl
+  font_size: XL
 
 # SEO
 
