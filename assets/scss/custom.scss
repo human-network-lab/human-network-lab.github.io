@@ -121,3 +121,55 @@ html {
 .people-widget .people-person .avatar {
   margin-bottom: 0.75rem;
 }
+
+// Homepage banner: generative threads on paper (hero-threads.jpg), title in
+// ink on the empty left side; dark mode swaps in the gold-on-black version
+
+.carousel-item .wg-hero.dark .hero-title,
+.carousel-item .wg-hero.dark .hero-lead {
+  color: $hnl-ink;
+  text-shadow: none;
+}
+
+.carousel-item .wg-hero .hero-lead {
+  max-width: 26rem;
+}
+
+.dark .carousel-item {
+  background-color: #18160f !important;
+  background-image: url('/media/hero-threads-dark.jpg') !important;
+}
+
+.dark .carousel-item .wg-hero.dark .hero-title,
+.dark .carousel-item .wg-hero.dark .hero-lead {
+  color: $hnl-dark-ink;
+}
+
+// Narrow screens: the slider's fixed 6rem side margins leave no room for the
+// title, and the threads run behind the text, so give the text more width
+// and a soft paper backing
+
+@media (max-width: 767.98px) {
+  .carousel-item .wg-hero {
+    margin-left: 1.25rem !important;
+    margin-right: 1.25rem !important;
+    padding: 1.25rem 1.25rem;
+    background: rgba(247, 243, 234, 0.82);
+    border-radius: 6px;
+  }
+
+  .dark .carousel-item .wg-hero {
+    background: rgba(24, 22, 15, 0.78);
+  }
+
+  .carousel-item .wg-hero .hero-title {
+    font-size: 2.4rem;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .carousel-item .wg-hero .hero-lead {
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+}

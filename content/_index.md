@@ -10,14 +10,12 @@ sections:
       slides:
         - title: Human Network Lab
           content: Studying the human brain and body as an interacting network.
-          align: center
+          align: left
           background:
             image:
-              filename: hero-banner.png
-              filters:
-                brightness: 0.6
-            position: center
-            color: '#333'
+              filename: hero-threads.jpg
+            position: right center
+            color: '#f7f3ea'
     design:
       slide_height: '520px'
       is_fullscreen: false
