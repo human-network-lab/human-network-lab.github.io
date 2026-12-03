@@ -13,5 +13,6 @@ authors:
 date: "2020-12-29T00:00:00Z"
 publication_types: ["article-journal"]
 publication: "*Human Brain Mapping*, 41(17), 4846–4865"
+doi: "10.1002/hbm.25162"
 featured: false
 ---

@@ -6,5 +6,6 @@ authors:
 date: "2026-08-02T00:00:00Z"
 publication_types: ["article-journal"]
 publication: "*Musicae Scientiae* (online first)"
+doi: "10.1177/10298649261419785"
 featured: false
 ---

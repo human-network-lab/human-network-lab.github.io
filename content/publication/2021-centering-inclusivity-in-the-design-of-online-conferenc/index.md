@@ -14,5 +14,6 @@ authors:
 date: "2021-12-30T00:00:00Z"
 publication_types: ["article-journal"]
 publication: "*GigaScience*, 10(8), giab051"
+doi: "10.1093/gigascience/giab051"
 featured: false
 ---

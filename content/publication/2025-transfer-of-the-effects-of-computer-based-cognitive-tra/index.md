@@ -10,5 +10,6 @@ authors:
 date: "2025-12-30T00:00:00Z"
 publication_types: ["article-journal"]
 publication: "*International Journal of Psychophysiology*, 213, 113037"
+doi: "10.1016/j.ijpsycho.2025.113037"
 featured: false
 ---

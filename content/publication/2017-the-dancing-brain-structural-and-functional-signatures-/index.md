@@ -9,5 +9,6 @@ authors:
 date: "2017-12-31T00:00:00Z"
 publication_types: ["article-journal"]
 publication: "*Frontiers in Human Neuroscience*, 11, 566"
+doi: "10.3389/fnhum.2017.00566"
 featured: false
 ---
