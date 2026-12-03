@@ -169,3 +169,14 @@ html {
     line-height: 1.5;
   }
 }
+
+// Research page: a wider column, so the five topics are not squeezed into
+// the middle; the introduction keeps the reading measure
+
+.home-section.wg-markdown.hnl-wide .container {
+  max-width: 1100px;
+}
+
+.home-section.wg-markdown.hnl-wide .col-12 > p:first-of-type {
+  max-width: $hnl-measure;
+}
