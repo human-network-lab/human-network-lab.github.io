@@ -34,8 +34,8 @@ sections:
         </div>
 
         <div style="margin-bottom: 2.25rem;">
-        <h2 style="margin-bottom: 0.6rem;">Unity in variety</h2>
-        <p style="line-height: 1.65; margin: 0;">We think the best ideas often arrive sideways — by putting two things next to each other that don't obviously belong together. That kind of thinking isn't confined to universities. We're glad to work with people outside academia too — artists, entrepreneurs, and anyone else who sees the world differently and is willing to think alongside us.</p>
+        <h2 style="margin-bottom: 0.6rem;">Beyond academia</h2>
+        <p style="line-height: 1.65; margin: 0;">We also work with people outside academia — artists, musicians, designers, entrepreneurs and others whose work meets our questions about the brain, the body and rhythm. If you see a way to work together, get in touch.</p>
         </div>
 
         <div style="margin-bottom: 1rem;">
