@@ -31,7 +31,7 @@ highlight_name: false
 
 # Organizational groups that you belong to (for People widget)
 user_groups:
-  - "Master's Students"
+  - Team
 ---
 
 ## Background
