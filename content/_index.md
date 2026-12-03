@@ -38,6 +38,37 @@ sections:
     design:
       columns: '1'
 
+  - block: markdown
+    content:
+      title: Research
+      text: |
+        <div class="hnl-topics">
+          <a class="hnl-topic" href="./research/#brain-network-reorganization">
+            <img src="/media/research/brain-network-reorganization-circle.png" alt="" width="110" height="110" loading="lazy">
+            <span>Brain network reorganization</span>
+          </a>
+          <a class="hnl-topic" href="./research/#brain-body-interaction">
+            <img src="/media/research/brain-body-interaction-circle.png" alt="" width="110" height="110" loading="lazy">
+            <span>Brain–body interaction</span>
+          </a>
+          <a class="hnl-topic" href="./research/#polyrhythms">
+            <img src="/media/research/polyrhythms-circle.png" alt="" width="110" height="110" loading="lazy">
+            <span>Polyrhythms in the human and the world</span>
+          </a>
+          <a class="hnl-topic" href="./research/#flow-state">
+            <img src="/media/research/flow-state-circle.png" alt="" width="110" height="110" loading="lazy">
+            <span>Flow state</span>
+          </a>
+          <a class="hnl-topic" href="./research/#stress-and-resilience">
+            <img src="/media/research/stress-and-resilience-circle.png" alt="" width="110" height="110" loading="lazy">
+            <span>Stress and resilience</span>
+          </a>
+        </div>
+        <p class="hnl-more"><a href="./research/">Explore our research ›</a></p>
+    design:
+      columns: '1'
+      css_class: hnl-home-research
+
   - block: collection
     content:
       title: Latest News
@@ -67,15 +98,6 @@ sections:
           - publication
     design:
       view: citation
-      columns: '1'
-
-  - block: markdown
-    content:
-      title:
-      subtitle:
-      text: |
-        {{% cta cta_link="./people/" cta_text="Meet the team →" %}}
-    design:
       columns: '1'
 
   - block: markdown
