@@ -1,6 +1,7 @@
-// Make page header alignment consistent with widget page header alignment
+// Page titles on list pages (Publications, News) sit on the left, like the
+// section headings on the other pages
 .universal-wrapper h1 {
-  text-align: center;
+  text-align: left;
 }
 
 // Center the CTA shortcode button
