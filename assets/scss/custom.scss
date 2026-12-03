@@ -340,3 +340,9 @@ html {
     flex-shrink: 0;
   }
 }
+
+// Day/night toggle: a single icon (layouts/partials/hooks/body-end/theme-toggle.html)
+
+.hnl-theme-toggle .dropdown-menu {
+  display: none !important;
+}

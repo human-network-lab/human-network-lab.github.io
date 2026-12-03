@@ -1,0 +1,37 @@
+{{/* Day/night: one icon instead of the theme's Light / Dark / Automatic menu.
+     A moon on the light page switches to dark; a sun on the dark page switches
+     back. It reuses the theme's own (hidden) menu links, so the choice is
+     stored the same way as before. */}}
+<script>
+(function () {
+  var item = document.querySelector('.theme-dropdown');
+  if (!item) return;
+  var toggle = item.querySelector('.nav-link');
+  var icon = toggle.querySelector('i');
+  var toLight = item.querySelector('.js-set-theme-light');
+  var toDark = item.querySelector('.js-set-theme-dark');
+  if (!toggle || !icon || !toLight || !toDark) return;
+
+  toggle.removeAttribute('data-toggle');
+  toggle.removeAttribute('aria-haspopup');
+  toggle.setAttribute('role', 'button');
+  item.classList.add('hnl-theme-toggle');
+
+  function isDark() { return document.body.classList.contains('dark'); }
+  function update() {
+    var dark = isDark();
+    icon.className = dark ? 'fas fa-sun' : 'fas fa-moon';
+    var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    toggle.setAttribute('aria-label', label);
+    toggle.setAttribute('title', label);
+  }
+
+  toggle.addEventListener('click', function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+    (isDark() ? toLight : toDark).click();
+  });
+  new MutationObserver(update).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  update();
+})();
+</script>
