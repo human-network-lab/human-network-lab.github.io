@@ -122,13 +122,14 @@ html {
   margin-bottom: 0.75rem;
 }
 
-// Homepage banner: generative threads on paper (hero-threads.jpg), title in
-// ink on the empty left side; dark mode swaps in the gold-on-black version
+// Homepage banner: generative threads with a network (hero-threads.jpg, deep
+// brown); the dark page swaps in the near-black version. The banner is dark in
+// both modes, so the title is always light.
 
 .carousel-item .wg-hero.dark .hero-title,
 .carousel-item .wg-hero.dark .hero-lead {
-  color: $hnl-ink;
-  text-shadow: none;
+  color: #f3ecdc;
+  text-shadow: 0 1px 12px rgba(20, 14, 8, 0.45);
 }
 
 .carousel-item .wg-hero .hero-lead {
@@ -140,11 +141,6 @@ html {
   background-image: url('/media/hero-threads-dark.jpg') !important;
 }
 
-.dark .carousel-item .wg-hero.dark .hero-title,
-.dark .carousel-item .wg-hero.dark .hero-lead {
-  color: $hnl-dark-ink;
-}
-
 // Narrow screens: the slider's fixed 6rem side margins leave no room for the
 // title, and the threads run behind the text, so give the text more width
 // and a soft paper backing
@@ -154,7 +150,7 @@ html {
     margin-left: 1.25rem !important;
     margin-right: 1.25rem !important;
     padding: 1.25rem 1.25rem;
-    background: rgba(247, 243, 234, 0.82);
+    background: rgba(30, 21, 14, 0.72);
     border-radius: 6px;
   }
 

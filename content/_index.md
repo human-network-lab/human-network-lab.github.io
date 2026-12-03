@@ -15,7 +15,7 @@ sections:
             image:
               filename: hero-threads.jpg
             position: right center
-            color: '#f7f3ea'
+            color: '#2c1f14'
     design:
       slide_height: '520px'
       is_fullscreen: false
