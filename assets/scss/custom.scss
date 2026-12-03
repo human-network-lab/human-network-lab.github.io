@@ -480,13 +480,19 @@ html {
 }
 
 .hnl-topics {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem 1rem;
   margin-top: 0.5rem;
 }
 
+.hnl-home-research .section-heading {
+  text-align: center !important;
+}
+
 .hnl-topic {
+  flex: 0 0 170px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -516,6 +522,7 @@ html {
 .dark .hnl-topic:hover span { color: #e2c464; }
 
 .hnl-more {
+  text-align: center;
   margin-top: 1.75rem;
   font-size: 0.9rem;
   text-transform: uppercase;
@@ -523,13 +530,7 @@ html {
 }
 
 @media (max-width: 767px) {
-  .hnl-topics {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem 0.75rem;
-  }
+  .hnl-topics { gap: 1.25rem 0.5rem; }
+  .hnl-topic { flex: 0 0 140px; }
   .hnl-topic img { width: 88px; height: 88px; }
-}
-
-@media (max-width: 420px) {
-  .hnl-topics { grid-template-columns: repeat(2, 1fr); }
 }
