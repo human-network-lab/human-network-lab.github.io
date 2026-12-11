@@ -44,8 +44,8 @@ threads and the hue drifts. Takes about a minute.
   that includes the partial on the homepage's first slide
 
 All movement is transform and opacity, so the browser's compositor does it.
-Below 768 px the still banner (`hero-glow.jpg`) stays and no layer is downloaded;
-visitors whose system asks for reduced motion see the layers standing still. The
+Visitors whose system asks for reduced motion see the layers standing still;
+`hero-glow.jpg` stays underneath as the fallback. The
 tempo is `K` in the script (every duration is a multiple of it). When the layers
 are redrawn, bump `VERSION` (new media folder) so browsers do not keep old files.
 

@@ -670,3 +670,18 @@ h2#keywords + ul {
   #navbar-content .navbar-nav .nav-item:nth-child(5) .nav-link { width: 4em; }   // Join / Dołącz
   #navbar-content .navbar-nav .nav-item:nth-child(6) .nav-link { width: 4.5em; } // Contact / Kontakt
 }
+
+// Phones: the name sits centred between the menu button and the icons on the
+// right (day/night and the language switch), so it never touches them.
+@media (max-width: 991.98px) {
+  .navbar-brand-mobile-wrapper {
+    left: 2.75rem !important;
+    right: 4.75rem !important;
+    width: auto !important;
+    justify-content: center;
+  }
+}
+@media (max-width: 359.98px) {
+  .navbar-brand-mobile-wrapper .navbar-brand { font-size: 1rem !important; }
+  .navbar-brand-mobile-wrapper .navbar-brand::before { width: 24px; height: 24px; margin-right: 0.45rem; }
+}

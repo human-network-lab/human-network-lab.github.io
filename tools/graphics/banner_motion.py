@@ -16,8 +16,7 @@ What moves:
     and a node lights up when an impulse reaches it
   - a large soft light wanders through the threads; the hue drifts slowly
 Everything moves through transform and opacity only, so the browser's compositor
-does the work. Hidden on narrow screens (the static JPEG stays); no motion for
-visitors who ask their system to reduce motion.
+does the work. No motion for visitors who ask their system to reduce motion.
 
 Needs Python 3 with numpy, matplotlib and Pillow. Run from anywhere:
     python3 tools/graphics/banner_motion.py
@@ -365,8 +364,7 @@ CSS = """
 .hm-t1{background:radial-gradient(60%% 90%% at 70%% 35%%,#c86a50,transparent 70%%);animation-duration:calc(var(--hm-k)*30s)}
 .hm-t2{background:radial-gradient(55%% 85%% at 88%% 75%%,#4f8f96,transparent 70%%);animation-duration:calc(var(--hm-k)*40s);animation-delay:calc(var(--hm-k)*-20s)}
 @keyframes hm-tint{from{opacity:0}to{opacity:.22}}
-/* narrow screens keep the still banner; so does anyone who asks for less motion */
-@media (max-width:767.98px){.hm{display:none}}
+/* no motion for anyone who asks their system for less of it */
 @media (prefers-reduced-motion:reduce){.hm *{animation:none!important}.hm-sig,.hm-flash{display:none}}
 """
 
