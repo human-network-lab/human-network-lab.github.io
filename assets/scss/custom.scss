@@ -655,20 +655,23 @@ h2#keywords + ul {
   text-align: center;
 }
 
-// Main menu on wide screens: each item has a fixed slot, as wide as the longer of its
-// English and Polish names, so the menu does not move when the language changes.
-// Order follows menus.en.yaml / menus.pl.yaml (Research/Badania … Contact/Kontakt).
+// Navbar on wide screens: one even gap between all items, menu and icons alike
+// (day/night, EN/PL), the same in both languages.
 @media (min-width: 992px) {
-  #navbar-content .navbar-nav .nav-item .nav-link {
-    box-sizing: border-box;
-    text-align: center;
+  #navbar-content .navbar-nav .nav-item .nav-link,
+  .nav-icons .nav-item .nav-link {
+    padding-left: 0;
+    padding-right: 0;
   }
-  #navbar-content .navbar-nav .nav-item:nth-child(1) .nav-link { width: 4.9em; } // Research / Badania
-  #navbar-content .navbar-nav .nav-item:nth-child(2) .nav-link { width: 6.2em; } // Publications / Publikacje
-  #navbar-content .navbar-nav .nav-item:nth-child(3) .nav-link { width: 4em; }   // Team / Zespół
-  #navbar-content .navbar-nav .nav-item:nth-child(4) .nav-link { width: 6em; }   // News / Aktualności
-  #navbar-content .navbar-nav .nav-item:nth-child(5) .nav-link { width: 4em; }   // Join / Dołącz
-  #navbar-content .navbar-nav .nav-item:nth-child(6) .nav-link { width: 4.5em; } // Contact / Kontakt
+  #navbar-content .navbar-nav .nav-item + .nav-item,
+  .nav-icons .nav-item + .nav-item {
+    margin-left: 1.6em;
+  }
+  #navbar-content .navbar-nav {
+    margin-right: 1.6em;
+  }
+  .nav-icons { padding-left: 0 !important; }
+  .nav-icons .hnl-theme-toggle { padding-right: 0 !important; }
 }
 
 // Phones: the name sits centred between the menu button and the icons on the
