@@ -8,3 +8,29 @@ imports:
   - path: github.com/HugoBlox/hugo-blox-builder/modules/blox-plugin-decap-cms
   - path: github.com/HugoBlox/hugo-blox-builder/modules/blox-plugin-netlify
   - path: github.com/HugoBlox/hugo-blox-builder/modules/blox-bootstrap/v5
+
+# Polish site: publications are shown in their English original, so the
+# publication folder is mounted a second time for the Polish language.
+# (News posts have their own Polish translations, index.pl.md.)
+mounts:
+  - source: content
+    target: content
+  - source: content/publication
+    target: content/publication
+    sites:
+      matrix:
+        languages: [pl]
+    # the list page itself has its own Polish title (_index.pl.md)
+    files: ['! _index.md', '! _index.pl.md']
+  - source: static
+    target: static
+  - source: layouts
+    target: layouts
+  - source: data
+    target: data
+  - source: assets
+    target: assets
+  - source: i18n
+    target: i18n
+  - source: archetypes
+    target: archetypes

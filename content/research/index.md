@@ -9,7 +9,7 @@ sections:
     content:
       title: Research
       text: |
-        The **Human Network Lab** studies the human brain and body as one interacting network. We use the tools of network neuroscience to ask how this network reorganizes across timescales, from seconds to years, and how its reorganization relates to behaviour.
+        In the **Human Network Lab**, we study the human brain and body as one interacting network. We use the tools of network neuroscience to ask how this network reorganizes across timescales, from seconds to years, and how its reorganization relates to behaviour.
 
         <div style="margin: 3rem 0 0;">
 

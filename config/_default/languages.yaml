@@ -4,9 +4,20 @@
 
 # Default language
 en:
-  languageCode: en-us
+  locale: en-us
   # Uncomment for multi-lingual sites, and move English content into `en` sub-folder.
   #contentDir: content/en
+  weight: 1
+
+# Polish: translations sit next to the English files as *.pl.md and are served under /pl/
+pl:
+  locale: pl
+  label: Polski
+  weight: 2
+  params:
+    description: Badamy mózg i ciało człowieka jako jedną sieć.
+    locale:
+      date_format: '2.01.2006'
 
 # Uncomment the lines below to configure your website in a second language.
 #zh:
