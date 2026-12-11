@@ -16,6 +16,10 @@ main:
   - name: News
     url: post
     weight: 20
+  # Uncomment with the first note in content/explained (see its _index.md):
+  # - name: Explained
+  #   url: explained
+  #   weight: 22
   - name: Join
     url: join-us
     weight: 25

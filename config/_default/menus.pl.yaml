@@ -14,6 +14,10 @@ main:
   - name: Aktualności
     url: post
     weight: 20
+  # Odkomentować przy pierwszej notatce w content/explained (zob. jej _index.md):
+  # - name: Wyjaśniamy
+  #   url: explained
+  #   weight: 22
   - name: Dołącz
     url: join-us
     weight: 25
