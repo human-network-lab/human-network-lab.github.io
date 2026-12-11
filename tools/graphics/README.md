@@ -26,6 +26,29 @@ otherwise browsers keep the cached old image.
 Convert with Pillow at 2880 px wide, quality 76 (about 280 KB each):
 `im = Image.open(png).convert("RGB"); im.resize((2880, round(im.height * 2880 / im.width)), Image.LANCZOS).save(jpg, quality=76, optimize=True, progressive=True)`.
 
+## Banner in motion
+
+```bash
+python3 tools/graphics/banner_motion.py
+```
+
+Draws the same banner (seed 11) as separate layers and writes the markup that
+moves them: the threads drift on slow curved paths, the picture breathes in a
+3:2 rhythm, the network's links strengthen and weaken, impulses run through it
+in cascades and light each node they reach, a soft light wanders through the
+threads and the hue drifts. Takes about a minute.
+
+- `static/media/hero-motion-1/` ← the layers (WebP, about 1 MB in all)
+- `layouts/partials/hnl/hero-motion.html` ← markup and CSS (generated; edit the script)
+- `layouts/partials/blocks/slider.html` ← the theme's slider with one added line
+  that includes the partial on the homepage's first slide
+
+All movement is transform and opacity, so the browser's compositor does it.
+Below 768 px the still banner (`hero-glow.jpg`) stays and no layer is downloaded;
+visitors whose system asks for reduced motion see the layers standing still. The
+tempo is `K` in the script (every duration is a multiple of it). When the layers
+are redrawn, bump `VERSION` (new media folder) so browsers do not keep old files.
+
 ## Research circles
 
 ```bash
