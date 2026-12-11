@@ -646,3 +646,27 @@ h2#keywords + ul {
   .hnl-thumb { flex-basis: 100px; }
   .hnl-thumb img { width: 100px; height: 65px; }
 }
+
+// Language switch in the navbar ("PL" / "EN"): fixed width, so the icons beside it
+// stay in place when the language changes.
+.hnl-lang .nav-link {
+  box-sizing: content-box;
+  width: 1.4em;
+  text-align: center;
+}
+
+// Main menu on wide screens: each item has a fixed slot, as wide as the longer of its
+// English and Polish names, so the menu does not move when the language changes.
+// Order follows menus.en.yaml / menus.pl.yaml (Research/Badania … Contact/Kontakt).
+@media (min-width: 992px) {
+  #navbar-content .navbar-nav .nav-item .nav-link {
+    box-sizing: border-box;
+    text-align: center;
+  }
+  #navbar-content .navbar-nav .nav-item:nth-child(1) .nav-link { width: 4.9em; } // Research / Badania
+  #navbar-content .navbar-nav .nav-item:nth-child(2) .nav-link { width: 6.2em; } // Publications / Publikacje
+  #navbar-content .navbar-nav .nav-item:nth-child(3) .nav-link { width: 4em; }   // Team / Zespół
+  #navbar-content .navbar-nav .nav-item:nth-child(4) .nav-link { width: 6em; }   // News / Aktualności
+  #navbar-content .navbar-nav .nav-item:nth-child(5) .nav-link { width: 4em; }   // Join / Dołącz
+  #navbar-content .navbar-nav .nav-item:nth-child(6) .nav-link { width: 4.5em; } // Contact / Kontakt
+}

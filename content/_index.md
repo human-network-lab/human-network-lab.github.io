@@ -113,7 +113,7 @@ sections:
             <a href="https://www.umk.pl/en/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; opacity: 0.85; transition: opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85">
               <img src="/media/logos/umk.png" alt="Nicolaus Copernicus University in Toruń" width="147" height="56" style="height: 56px; width: 147px; max-width: none; flex-shrink: 0;">
             </a>
-            <a href="https://www.umk.pl/en/research-university/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; opacity: 0.85; transition: opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85">
+            <a href="https://idub.umk.pl/en/idub-umk/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; opacity: 0.85; transition: opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85">
               <img src="/media/logos/idub.png" alt="Excellence Initiative – Research University" width="56" height="80" style="height: 80px; width: 56px; max-width: none; flex-shrink: 0;">
             </a>
             <a href="https://yufe.eu/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; opacity: 0.85; transition: opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85">

@@ -1,0 +1,5 @@
+# Apache settings for the UMK hosting (puma.uci.umk.pl)
+# index.html first, so the UCI placeholder index.php is never served
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
