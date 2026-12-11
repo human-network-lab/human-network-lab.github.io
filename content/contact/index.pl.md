@@ -9,7 +9,7 @@ sections:
     content:
       title: Kontakt
       text: |-
-        **Karolina Finc** — Lider zespołu
+        **Karolina Finc** — Liderka zespołu
       email: finc@umk.pl
       address:
         street: Instytut Studiów Zaawansowanych, Wileńska 4

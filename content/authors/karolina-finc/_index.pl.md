@@ -16,7 +16,7 @@ last_name: Finc
 superuser: true
 
 # Role/position
-role: Lider zespołu · adiunkt
+role: Liderka zespołu · adiunkt
 
 # Organizations/Affiliations
 organizations:
